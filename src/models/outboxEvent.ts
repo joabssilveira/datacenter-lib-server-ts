@@ -14,24 +14,12 @@ export class OutboxEventModel<
   funcName: string
   triggerName: string
   indexName: string
-  // eventTypes: T[] = [
-  //   OutboxEventType.userCreated as T,
-  //   OutboxEventType.userUpdated as T,
-  //   OutboxEventType.workgroupCreated as T,
-  //   OutboxEventType.workgroupRemoved as T,
-  // ]
   eventTypes: T[]
 
   constructor(args: {
     sufix: string,
     eventTypes: T[]
   }) {
-    // this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
-    // this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
-    // this.channelName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_channel_${args!.sufix}` : 'outbox_events_channel'
-    // this.funcName = StringUtils.isNotEmpty(args?.sufix) ? `notify_outbox_events_${args!.sufix}` : 'notify_outbox_events'
-    // this.triggerName = StringUtils.isNotEmpty(args?.sufix) ? `trg_outbox_events_notify_${args!.sufix}` : 'trg_outbox_events_notify'
-    // this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_ik_${args!.sufix}` : 'idx_o_e_ik'
     this.modelName = `outboxEventModel_${args!.sufix}`
     this.tableName = `outbox_events_${args!.sufix}`
     this.channelName = `outbox_events_channel_${args!.sufix}`
@@ -199,7 +187,7 @@ export class OutboxEventListenerProcessModel<
     // os dois generics têm papéis diferentes:
     // M: qual é o tipo/classe do Model que será retornado
     // TAttributes: quais são os atributos da tabela/model
-    const model: ModelDefined<IOutboxEventListenerProcess, IOutboxEventListenerProcess> = sequelize.define<any, IOutboxEventListenerProcess>(this.modelName, {
+    const model: ModelDefined<IOutboxEventListenerProcess<TOutboxEvent>, IOutboxEventListenerProcess<TOutboxEvent>> = sequelize.define<any, IOutboxEventListenerProcess>(this.modelName, {
       id: {
         primaryKey: true,
         type: DataTypes.UUID,
