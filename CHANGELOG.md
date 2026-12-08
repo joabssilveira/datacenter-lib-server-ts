@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.2.0...v1.3.0) (2026-12-08)
+
+
+### Features
+
+* outbox is now available here ([09d29e1](https://github.com/joabssilveira/datacenter-lib-server-ts/commit/09d29e114b46e43766c705b5ebc83a24dce544e6))
+
 ## [1.2.0](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.1.3...v1.2.0) (2026-12-07)
 
 
