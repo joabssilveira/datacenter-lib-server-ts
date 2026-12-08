@@ -14,24 +14,31 @@ export class OutboxEventModel<
   funcName: string
   triggerName: string
   indexName: string
-  eventTypes: T[] = [
-    OutboxEventType.userCreated as T,
-    OutboxEventType.userUpdated as T,
-    OutboxEventType.workgroupCreated as T,
-    OutboxEventType.workgroupRemoved as T,
-  ]
+  // eventTypes: T[] = [
+  //   OutboxEventType.userCreated as T,
+  //   OutboxEventType.userUpdated as T,
+  //   OutboxEventType.workgroupCreated as T,
+  //   OutboxEventType.workgroupRemoved as T,
+  // ]
+  eventTypes: T[]
 
-  constructor(args?: {
+  constructor(args: {
     sufix: string,
     eventTypes: T[]
   }) {
-    this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
-    this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
-    this.channelName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_channel_${args!.sufix}` : 'outbox_events_channel'
-    this.funcName = StringUtils.isNotEmpty(args?.sufix) ? `notify_outbox_events_${args!.sufix}` : 'notify_outbox_events'
-    this.triggerName = StringUtils.isNotEmpty(args?.sufix) ? `trg_outbox_events_notify_${args!.sufix}` : 'trg_outbox_events_notify'
-    this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_ik_${args!.sufix}` : 'idx_o_e_ik'
-    this.eventTypes = args?.eventTypes ?? this.eventTypes
+    // this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
+    // this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
+    // this.channelName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_channel_${args!.sufix}` : 'outbox_events_channel'
+    // this.funcName = StringUtils.isNotEmpty(args?.sufix) ? `notify_outbox_events_${args!.sufix}` : 'notify_outbox_events'
+    // this.triggerName = StringUtils.isNotEmpty(args?.sufix) ? `trg_outbox_events_notify_${args!.sufix}` : 'trg_outbox_events_notify'
+    // this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_ik_${args!.sufix}` : 'idx_o_e_ik'
+    this.modelName = `outboxEventModel_${args!.sufix}`
+    this.tableName = `outbox_events_${args!.sufix}`
+    this.channelName = `outbox_events_channel_${args!.sufix}`
+    this.funcName = `notify_outbox_events_${args!.sufix}`
+    this.triggerName = `trg_outbox_events_notify_${args!.sufix}`
+    this.indexName = `idx_o_e_ik_${args!.sufix}`
+    this.eventTypes = args?.eventTypes
   }
 
   init = (
@@ -158,7 +165,15 @@ export class OutboxEventModel<
   }
 }
 
-export const outboxEventModel = new OutboxEventModel()
+export const outboxEventModel = new OutboxEventModel({
+  sufix: 'dc',
+  eventTypes: [
+    OutboxEventType.userCreated,
+    OutboxEventType.userUpdated,
+    OutboxEventType.workgroupCreated,
+    OutboxEventType.workgroupRemoved,
+  ]
+})
 
 export class OutboxEventListenerProcessModel<
   TOutboxEvent extends IOutboxEvent<any, any> = IOutboxEvent,
@@ -167,12 +182,15 @@ export class OutboxEventListenerProcessModel<
   tableName: string
   indexName: string
 
-  constructor(args?: {
+  constructor(args: {
     sufix: string
   }) {
-    this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
-    this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
-    this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_l_p_list_event_${args!.sufix}` : 'idx_o_e_l_p_list_event'
+    // this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
+    // this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
+    // this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_l_p_list_event_${args!.sufix}` : 'idx_o_e_l_p_list_event'
+    this.modelName = `outboxEventModel_${args!.sufix}`
+    this.tableName = `outbox_events_${args!.sufix}`
+    this.indexName = `idx_o_e_l_p_list_event_${args!.sufix}`
   }
 
   init = (sequelize: Sequelize) => {
@@ -287,4 +305,6 @@ export class OutboxEventListenerProcessModel<
   }
 }
 
-export const outboxEventListenerProcessModel = new OutboxEventListenerProcessModel()
+export const outboxEventListenerProcessModel = new OutboxEventListenerProcessModel({
+  sufix: 'dc'
+})
