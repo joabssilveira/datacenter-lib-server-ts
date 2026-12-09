@@ -118,7 +118,7 @@ export class OutboxEventModel<
 
   associate = (
     outboxEventsModel: ModelDefined<TOutboxEvent, TOutboxEvent>,
-    outboxEventListenerProcessesModel: ModelDefined<IOutboxEventListenerProcess, IOutboxEventListenerProcess>,
+    outboxEventListenerProcessesModel: ModelDefined<IOutboxEventListenerProcess<TOutboxEvent>, IOutboxEventListenerProcess<TOutboxEvent>>,
   ) => {
     SequelizeUtils.createHasManyAssociation(outboxEventsModel, outboxEventListenerProcessesModel, {
       as: 'listenerProcesses',
@@ -280,7 +280,7 @@ export class OutboxEventListenerProcessModel<
   }
 
   associate = (
-    outboxEventListenerProcessesModel: ModelDefined<IOutboxEventListenerProcess, IOutboxEventListenerProcess>,
+    outboxEventListenerProcessesModel: ModelDefined<IOutboxEventListenerProcess<TOutboxEvent>, IOutboxEventListenerProcess<TOutboxEvent>>,
     outboxEventsModel: ModelDefined<TOutboxEvent, TOutboxEvent>,
   ) => {
     SequelizeUtils.createBelongsToAssociation(outboxEventListenerProcessesModel, outboxEventsModel, {
