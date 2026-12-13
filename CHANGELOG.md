@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.3.3](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.3.2...v1.3.3) (2026-12-13)
+
+
+### Bug Fixes
+
+* model OutboxEventListenerProcessModel table and model names ([e047239](https://github.com/joabssilveira/datacenter-lib-server-ts/commit/e047239c4ea7a2868c1a3647a3b64957521c9e8c))
+
 ### [1.3.2](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.3.1...v1.3.2) (2026-12-08)
 
 ### [1.3.1](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.3.0...v1.3.1) (2026-12-08)
