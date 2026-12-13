@@ -176,8 +176,8 @@ export class OutboxEventListenerProcessModel<
     // this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
     // this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
     // this.indexName = StringUtils.isNotEmpty(args?.sufix) ? `idx_o_e_l_p_list_event_${args!.sufix}` : 'idx_o_e_l_p_list_event'
-    this.modelName = `outboxEventModel_${args!.sufix}`
-    this.tableName = `outbox_events_${args!.sufix}`
+    this.modelName = `outboxEventListenerProcessModel_${args!.sufix}`
+    this.tableName = `outbox_event_listener_processes_${args!.sufix}`
     this.indexName = `idx_o_e_l_p_list_event_${args!.sufix}`
   }
 
