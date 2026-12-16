@@ -7,7 +7,7 @@
     "datacenter-lib-common-ts": "1.7.0",
     "express": "5.2.1",
     "fwork-jsts-common": "2.3.0",
-    "fwork-jsts-db": "2.1.0",
+    "fwork-jsts-db": "2.1.1",
     "husky": "9.1.7",
     "sequelize": "6.37.8",
     "standard-version": "9.5.0",
@@ -38,7 +38,7 @@
     "datacenter-lib-common-ts": "^1.7.0",
     "express": "^5.2.1",
     "fwork-jsts-common": "^2.3.0",
-    "fwork-jsts-db": "^2.1.0",
+    "fwork-jsts-db": "^2.1.1",
     "sequelize": "^6.37.8",
     "tslib": "^2.8.1"
   },
