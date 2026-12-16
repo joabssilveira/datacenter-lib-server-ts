@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.4.0](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.3.3...v1.4.0) (2026-12-16)
+
+
+### Features
+
+* skip auth on cascade delete ([db9a46a](https://github.com/joabssilveira/datacenter-lib-server-ts/commit/db9a46a3c503bab0826ea101c22f2c25eff51724))
+
 ### [1.3.3](https://github.com/joabssilveira/datacenter-lib-server-ts/compare/v1.3.2...v1.3.3) (2026-12-13)
 
 
