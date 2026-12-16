@@ -7,7 +7,7 @@
 * QUALQUER ALTERACAO AQUI DEVE SER REPLICADA LA
 */
 
-import { IDbGetResult, SequelizeDataSource, ISequelizeRelationBelongsTo, ISequelizeRelationHasMany, ISequelizeRelationHasOne, SequelizeTransaction, WithoutSequelizeTimestamps } from 'fwork-jsts-db';
+import { IDbGetResult, SequelizeDataSource, ISequelizeRelationBelongsTo, ISequelizeRelationHasMany, ISequelizeRelationHasOne, SequelizeTransaction, WithoutSequelizeTimestamps, ISequelizeCrudOptions } from 'fwork-jsts-db';
 import { ModelDefined } from 'sequelize';
 import { getAuthorizationAttOptions } from './authorizationTypes';
 import { IDatacenterAuthBaseBulkCreateOptions, IDatacenterAuthBaseCreateOptions, IDatacenterAuthBaseDeleteByKeyOptions, 
@@ -91,6 +91,16 @@ export abstract class DatacenterAuthBaseDataSource<T extends object, ModelType> 
       type: DatacenterCrudAuthTypes.skip,
     }
     return super.overrideBulkCreateChildOptions(options)
+  }
+
+  overrideDeleteCascadeOptions<O extends ISequelizeCrudOptions>(options: O): O {
+    // a autorizacao ja foi checada no registro master
+    return super.overrideDeleteCascadeOptions({
+      ...options,
+      crudAuth: {
+        type: DatacenterCrudAuthTypes.skip,
+      },
+    })
   }
 
   async bulkCreate(options: IDatacenterAuthBaseBulkCreateOptions<T>): Promise<T[] | undefined> {
