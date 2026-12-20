@@ -246,6 +246,14 @@ export class OutboxEventListenerProcessModel<
         allowNull: true,
         field: StringUtils.toSnakeCase('correlationId' satisfies keyof IOutboxEventListenerProcess),
       },
+      // ultima atividade do agent sobre o registro (claim, tentativa com erro, finalizacao)
+      // usado pelo agent pra detectar 'processing' abandonado (crash) e pra calcular o backoff dos 'failed'
+      updatedAt: {
+        type: DataTypes.DATE,
+        allowNull: false,
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'),
+        field: StringUtils.toSnakeCase('updatedAt' satisfies keyof IOutboxEventListenerProcess),
+      },
     }, {
       timestamps: false,
       tableName: this.tableName,
