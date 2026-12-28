@@ -15,10 +15,12 @@ export class OutboxEventModel<
   triggerName: string
   indexName: string
   eventTypes: T[]
+  schema: string
 
   constructor(args: {
     sufix: string,
-    eventTypes: T[]
+    eventTypes: T[],
+    schema: string,
   }) {
     this.modelName = `outboxEventModel_${args!.sufix}`
     this.tableName = `outbox_events_${args!.sufix}`
@@ -27,6 +29,7 @@ export class OutboxEventModel<
     this.triggerName = `trg_outbox_events_notify_${args!.sufix}`
     this.indexName = `idx_o_e_ik_${args!.sufix}`
     this.eventTypes = args?.eventTypes
+    this.schema = args.schema
   }
 
   init = (
@@ -80,6 +83,7 @@ export class OutboxEventModel<
     }, {
       timestamps: false,
       tableName: this.tableName,
+      schema: this.schema,
       // prevent error below
       // The target table 'tableName' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.
       hasTrigger: true,
@@ -130,7 +134,7 @@ export class OutboxEventModel<
     })
   }
 
-  async makeNotify(sequelize: Sequelize) {
+  async makeNotify(sequelize: Sequelize, schema: string) {
     await sequelize.query(`
       CREATE OR REPLACE FUNCTION ${this.funcName}() RETURNS TRIGGER AS $$
       BEGIN
@@ -144,9 +148,9 @@ export class OutboxEventModel<
       `)
 
     await sequelize.query(`
-      DROP TRIGGER IF EXISTS ${this.triggerName} ON ${this.tableName};
+      DROP TRIGGER IF EXISTS ${this.triggerName} ON ${schema}.${this.tableName};
       CREATE TRIGGER ${this.triggerName}
-          AFTER INSERT ON ${this.tableName}
+          AFTER INSERT ON ${schema}.${this.tableName}
           FOR EACH ROW
           EXECUTE FUNCTION ${this.funcName}();
       `)
@@ -160,7 +164,8 @@ export const outboxEventModel = new OutboxEventModel({
     OutboxEventType.userUpdated,
     OutboxEventType.workgroupCreated,
     OutboxEventType.workgroupRemoved,
-  ]
+  ],
+  schema: 'dcenter'
 })
 
 export class OutboxEventListenerProcessModel<
@@ -169,9 +174,11 @@ export class OutboxEventListenerProcessModel<
   modelName: string
   tableName: string
   indexName: string
+  schema: string
 
   constructor(args: {
-    sufix: string
+    sufix: string,
+    schema: string,
   }) {
     // this.modelName = StringUtils.isNotEmpty(args?.sufix) ? `outboxEventModel_${args!.sufix}` : 'outboxEventModel'
     // this.tableName = StringUtils.isNotEmpty(args?.sufix) ? `outbox_events_${args!.sufix}` : 'outbox_events'
@@ -179,6 +186,7 @@ export class OutboxEventListenerProcessModel<
     this.modelName = `outboxEventListenerProcessModel_${args!.sufix}`
     this.tableName = `outbox_event_listener_processes_${args!.sufix}`
     this.indexName = `idx_o_e_l_p_list_event_${args!.sufix}`
+    this.schema = args.schema
   }
 
   init = (sequelize: Sequelize) => {
@@ -257,6 +265,7 @@ export class OutboxEventListenerProcessModel<
     }, {
       timestamps: false,
       tableName: this.tableName,
+      schema: this.schema,
       // prevent error below
       // The target table 'tableName' of the DML statement cannot have any enabled triggers if the statement contains an OUTPUT clause without INTO clause.
       hasTrigger: true,
@@ -302,5 +311,6 @@ export class OutboxEventListenerProcessModel<
 }
 
 export const outboxEventListenerProcessModel = new OutboxEventListenerProcessModel({
-  sufix: 'dc'
+  sufix: 'dc',
+  schema: 'dcenter'
 })
